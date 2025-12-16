@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convert.ink | 5-Day Educational Email Course for HVAC Contractors</title>
+    <meta name="description" content="Free 5-Day Course: How to go from invisible online to the obvious choice for facility managers.">
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#12511f',    // Green
+                        secondary: '#ffdf00',  // Yellow
+                        dark: '#1a1a1a',       // Dark Gray/Black
+                        light: '#f8f9fa',      // Light Gray
+                    },
+                    backgroundImage: {
+                        'texture-pattern': "url('https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?q=80&w=2500&auto=format&fit=crop')",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Custom Styles for utility nuances */
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Thank You Page Animations */
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .scale-in {
+            animation: scaleIn 0.5s ease-out forwards;
+            transform: scale(0.9);
+            opacity: 0;
+        }
+
+        @keyframes scaleIn {
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .glass-effect {
+            backdrop-filter: blur(8px);
+        }
+        
+        /* Ensure inputs don't zoom on mobile */
+        @media screen and (max-width: 768px) {
+            input, select, textarea {
+                font-size: 16px !important;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 antialiased bg-white selection:bg-primary selection:text-white">
+
+    <!-- LANDING PAGE CONTAINER -->
+    <div id="landing-page">
+        <!-- Sticky Navigation -->
+        <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 top-0 py-4 text-white bg-transparent">
+            <div class="container mx-auto px-4 md:px-6 flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <div id="nav-logo-box" class="w-10 h-10 border-2 border-white flex items-center justify-center font-bold text-lg transition-colors duration-300">
+                        CI
+                    </div>
+                    <span id="nav-company" class="font-bold text-xl tracking-tight transition-colors duration-300">Convert.ink</span>
+                </div>
+                <button onclick="scrollToSection('hero-form')" id="nav-cta" class="bg-white text-primary hover:bg-gray-100 px-5 py-2.5 rounded font-semibold text-sm transition-all duration-300 transform hover:scale-105 shadow-lg hidden sm:block border border-transparent">
+                    Get The Free Course
+                </button>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <header class="relative min-h-[90vh] flex items-center bg-primary overflow-hidden">
+            <!-- Solid Green Background -->
+            <!-- No background image or overlays -->
+
+            <div class="container mx-auto px-4 md:px-6 relative z-10 pt-20">
+                <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                    <!-- Content Left -->
+                    <div class="fade-in-up" style="animation-delay: 0.1s;">
+                        <span class="inline-block py-1 px-3 border border-secondary text-secondary text-xs font-bold uppercase tracking-wider mb-6 rounded-full bg-black/10 backdrop-blur-sm">
+                            Free 5-Day Email Course
+                        </span>
+                        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-4">
+                            The HVAC Contractor's Digital Marketing Roadmap
+                        </h1>
+                        <h2 class="text-xl md:text-2xl lg:text-3xl font-bold text-white mb-6 leading-snug">
+                            How To Go From Invisible Online To <span class="text-primary bg-white px-2 rounded shadow-sm">The Obvious Choice</span> For Facility Managers In 5 Days
+                        </h2>
+                        <p class="text-lg md:text-xl text-green-50 font-light mb-8 max-w-xl opacity-90">
+                            (Without Becoming A Full-Time Marketer, Hiring An Agency, Or Spending Thousands On Ads)
+                        </p>
+                        
+                        <!-- Mobile only scroll indicator -->
+                        <div class="lg:hidden text-white/50 text-sm animate-bounce mt-4 flex items-center gap-2">
+                            Scroll to learn more <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+
+                    <!-- Form Right -->
+                    <div id="hero-form" class="bg-white p-8 rounded-xl shadow-2xl fade-in-up border-t-4 border-secondary" style="animation-delay: 0.3s;">
+                        <div class="mb-6">
+                            <h3 class="text-2xl font-bold text-dark mb-2">Get Free Instant Access</h3>
+                        </div>
+                        
+                        <form action="https://app.kit.com/forms/8878649/subscriptions" method="post" data-sv-form="8878649" data-uid="becaae0bbb" data-format="inline" data-version="5" class="course-signup-form space-y-4" onsubmit="handleFormSubmit(event, 'hero')">
+                            <div>
+                                <label for="hero-email" class="block text-sm font-medium text-gray-700 mb-1">Email <span class="text-red-500">*</span></label>
+                                <input type="email" id="hero-email" name="email_address" required class="w-full px-4 py-3 rounded border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all" placeholder="name@company.com">
+                            </div>
+                            <button type="submit" class="w-full bg-primary hover:bg-[#0e3f18] text-white font-bold py-4 rounded shadow-lg hover:shadow-xl transition-all duration-200 transform hover:-translate-y-0.5 flex items-center justify-center gap-2 group">
+                                <span>Send Me The Free Course</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                            </button>
+                        </form>
+                        
+                        <p class="text-xs text-center text-gray-400 mt-4 flex justify-center items-center gap-1">
+                            <i data-lucide="lock" class="w-3 h-3"></i> Secure & Spam Free
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Curriculum Section -->
+        <section class="py-20 md:py-28 bg-light">
+            <div class="container mx-auto px-4 md:px-6">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-primary font-semibold tracking-wide uppercase text-sm mb-3">The Curriculum</h2>
+                    <h3 class="text-3xl md:text-4xl font-bold text-dark">What You'll Learn In 5 Days</h3>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Day 1 -->
+                    <div class="bg-white p-8 rounded-lg shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 hover:-translate-y-1 group">
+                        <div class="w-12 h-12 bg-yellow-50 rounded-lg flex items-center justify-center mb-6 group-hover:bg-secondary transition-colors">
+                            <i data-lucide="alert-triangle" class="text-primary w-6 h-6"></i>
+                        </div>
+                        <span class="text-gray-400 text-xs font-bold uppercase tracking-wider mb-2 block">Day 1</span>
+                        <h4 class="text-xl font-bold text-dark mb-3">Why Great Contractors Lose To Less Qualified Competitors</h4>
+                        <p class="text-gray-600 leading-relaxed text-sm">Discover why expertise alone isn't enough anymore and what happens when facility managers Google your company name.</p>
+                    </div>
+
+                    <!-- Day 2 -->
+                    <div class="bg-white p-8 rounded-lg shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 hover:-translate-y-1 group">
+                        <div class="w-12 h-12 bg-yellow-50 rounded-lg flex items-center justify-center mb-6 group-hover:bg-secondary transition-colors">
+                            <i data-lucide="trending-down" class="text-primary w-6 h-6"></i>
+                        </div>
+                        <span class="text-gray-400 text-xs font-bold uppercase tracking-wider mb-2 block">Day 2</span>
+                        <h4 class="text-xl font-bold text-dark mb-3">Referrals Only Reach 20% Of Your Potential Market</h4>
+                        <p class="text-gray-600 leading-relaxed text-sm">See the actual math behind what you're leaving on the table and why referrals create feast-or-famine cycles you can't control.</p>
+                    </div>
+
+                    <!-- Day 3 -->
+                    <div class="bg-white p-8 rounded-lg shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 hover:-translate-y-1 group">
+                        <div class="w-12 h-12 bg-yellow-50 rounded-lg flex items-center justify-center mb-6 group-hover:bg-secondary transition-colors">
+                            <i data-lucide="search" class="text-primary w-6 h-6"></i>
+                        </div>
+                        <span class="text-gray-400 text-xs font-bold uppercase tracking-wider mb-2 block">Day 3</span>
+                        <h4 class="text-xl font-bold text-dark mb-3">How Facility Managers Find HVAC Contractors In 2026</h4>
+                        <p class="text-gray-600 leading-relaxed text-sm">Learn exactly what facility managers do during the 70% of their buying decision that happens before they call you.</p>
+                    </div>
+
+                    <!-- Day 4 -->
+                    <div class="bg-white p-8 rounded-lg shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 hover:-translate-y-1 group">
+                        <div class="w-12 h-12 bg-yellow-50 rounded-lg flex items-center justify-center mb-6 group-hover:bg-secondary transition-colors">
+                            <i data-lucide="book-open" class="text-primary w-6 h-6"></i>
+                        </div>
+                        <span class="text-gray-400 text-xs font-bold uppercase tracking-wider mb-2 block">Day 4</span>
+                        <h4 class="text-xl font-bold text-dark mb-3">Why Teaching Your Process Builds Trust With Buyers</h4>
+                        <p class="text-gray-600 leading-relaxed text-sm">Understand how Educational Email Courses prove your expertise and make people want to hire you more.</p>
+                    </div>
+
+                    <!-- Day 5 -->
+                    <div class="bg-white p-8 rounded-lg shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 hover:-translate-y-1 group">
+                        <div class="w-12 h-12 bg-yellow-50 rounded-lg flex items-center justify-center mb-6 group-hover:bg-secondary transition-colors">
+                            <i data-lucide="zap" class="text-primary w-6 h-6"></i>
+                        </div>
+                        <span class="text-gray-400 text-xs font-bold uppercase tracking-wider mb-2 block">Day 5</span>
+                        <h4 class="text-xl font-bold text-dark mb-3">The Barriers To Building Your Digital Presence</h4>
+                        <p class="text-gray-600 leading-relaxed text-sm">Overcome the real obstacles (time, money, know-how) and discover why one additional project pays for a year of marketing.</p>
+                    </div>
+
+                    <!-- Call to Action Card -->
+                    <div class="bg-dark p-8 rounded-lg shadow-xl relative overflow-hidden group flex flex-col justify-center border border-gray-800">
+                        <!-- Texture overlay -->
+                        <div class="absolute inset-0 bg-texture-pattern opacity-10 mix-blend-overlay bg-cover bg-center"></div>
+                        
+                        <div class="relative z-10">
+                            <h4 class="text-2xl font-bold text-white mb-4">Learn How To Get Discovered Online</h4>
+                            <p class="text-gray-300 mb-8 text-sm">Get instant access to all 5 lessons and start building your digital presence today.</p>
+                            <button onclick="scrollToSection('hero-form')" class="w-full bg-primary hover:bg-[#0e3f18] text-white font-bold py-3 px-4 rounded transition-all duration-200 shadow-lg hover:shadow-green-900/50 flex items-center justify-center gap-2">
+                                Get The Free Course Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Middle Opt-in Section -->
+        <section class="py-20 bg-white border-y border-gray-100">
+            <div class="container mx-auto px-4 md:px-6">
+                <div class="max-w-xl mx-auto text-center">
+                    <h3 class="text-2xl md:text-3xl font-bold text-dark mb-8">Join the course for free today</h3>
+                    
+                    <form action="https://app.kit.com/forms/8878649/subscriptions" method="post" data-sv-form="8878649" data-uid="becaae0bbb" data-format="inline" data-version="5" class="course-signup-form space-y-4 md:space-y-0 md:flex md:gap-4" onsubmit="handleFormSubmit(event, 'middle')">
+                        <input type="email" name="email_address" required class="flex-1 px-4 py-3 rounded border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none w-full md:w-auto" placeholder="Email*">
+                        <button type="submit" class="w-full md:w-auto whitespace-nowrap bg-primary hover:bg-[#0e3f18] text-white font-bold py-3 px-8 rounded shadow-lg transition-all hover:-translate-y-0.5">
+                            Send Me The Free Course
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Qualifiers Section -->
+        <section class="py-20 md:py-28 bg-dark relative overflow-hidden">
+            <!-- Solid dark background, minimal texture -->
+            <div class="absolute inset-0 bg-texture-pattern opacity-5 mix-blend-overlay bg-cover bg-center"></div>
+            
+            <div class="container mx-auto px-4 md:px-6 relative z-10">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">Is This For Me?</h2>
+                    <p class="text-gray-300 text-lg md:text-xl">If you recognize any of these feelings, this course is for you:</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-x-12 gap-y-8 max-w-4xl mx-auto mb-16">
+                    <!-- Checkmark Items -->
+                    <div class="flex gap-4 items-start">
+                        <i data-lucide="check-circle" class="text-secondary w-6 h-6 flex-shrink-0 mt-1"></i>
+                        <p class="text-white text-lg font-light">You're an expert HVAC contractor but most people don't know you exist</p>
+                    </div>
+                    <div class="flex gap-4 items-start">
+                        <i data-lucide="check-circle" class="text-secondary w-6 h-6 flex-shrink-0 mt-1"></i>
+                        <p class="text-white text-lg font-light">You've been stuck at the same revenue level for years, entirely dependent on referrals</p>
+                    </div>
+                    <div class="flex gap-4 items-start">
+                        <i data-lucide="check-circle" class="text-secondary w-6 h-6 flex-shrink-0 mt-1"></i>
+                        <p class="text-white text-lg font-light">You see competitors winning projects even though you know you're more qualified</p>
+                    </div>
+                    <div class="flex gap-4 items-start">
+                        <i data-lucide="check-circle" class="text-secondary w-6 h-6 flex-shrink-0 mt-1"></i>
+                        <p class="text-white text-lg font-light">Facility managers are searching for contractors online and you're not showing up</p>
+                    </div>
+                    <div class="flex gap-4 items-start">
+                        <i data-lucide="check-circle" class="text-secondary w-6 h-6 flex-shrink-0 mt-1"></i>
+                        <p class="text-white text-lg font-light">You want to grow beyond your current referral network but don't know where to start</p>
+                    </div>
+                    <div class="flex gap-4 items-start">
+                        <i data-lucide="check-circle" class="text-secondary w-6 h-6 flex-shrink-0 mt-1"></i>
+                        <p class="text-white text-lg font-light">The idea of "doing marketing" feels overwhelming because you're not a marketer</p>
+                    </div>
+                </div>
+
+                <!-- Opt-in Card Bottom -->
+                <div class="bg-white max-w-lg mx-auto p-6 md:p-8 rounded-xl shadow-2xl">
+                    <h3 class="text-xl font-bold text-dark text-center mb-6">Start Fixing These Problems Today</h3>
+                    <form action="https://app.kit.com/forms/8878649/subscriptions" method="post" data-sv-form="8878649" data-uid="becaae0bbb" data-format="inline" data-version="5" class="course-signup-form space-y-4" onsubmit="handleFormSubmit(event, 'qualifier')">
+                        <input type="email" name="email_address" required class="w-full px-4 py-3 rounded border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none" placeholder="Email*">
+                        <button type="submit" class="w-full bg-primary hover:bg-[#0e3f18] text-white font-bold py-3 px-8 rounded shadow-lg transition-all hover:-translate-y-0.5">
+                            Send Me The Free Course
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-primary text-white py-12 relative overflow-hidden">
+            <!-- Abstract Shapes Texture -->
+            <div class="absolute top-0 left-0 w-64 h-64 bg-secondary rounded-full mix-blend-overlay filter blur-3xl opacity-10 -translate-x-1/2 -translate-y-1/2"></div>
+            <div class="absolute bottom-0 right-0 w-96 h-96 bg-secondary rounded-full mix-blend-overlay filter blur-3xl opacity-10 translate-x-1/3 translate-y-1/3"></div>
+
+            <div class="container mx-auto px-4 md:px-6 relative z-10 text-center">
+                <div class="text-sm text-gray-300">
+                    <p class="mb-2">&copy; 2025 Convert.ink. All rights reserved.</p>
+                    <div class="flex justify-center gap-4">
+                        <a href="#" class="hover:text-white hover:underline transition-all">Privacy Policy</a>
+                        <span>|</span>
+                        <a href="#" class="hover:text-white hover:underline transition-all">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <!-- END LANDING PAGE CONTAINER -->
+
+
+    <!-- VIRTUAL THANK YOU PAGE (Hidden by default) -->
+    <div id="thank-you-page" class="hidden min-h-screen bg-light">
+        <!-- Simple Header -->
+        <nav class="bg-white shadow-sm py-4">
+            <div class="container mx-auto px-4 md:px-6 flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 border-2 border-primary flex items-center justify-center font-bold text-lg text-primary">
+                        CI
+                    </div>
+                    <span class="font-bold text-xl tracking-tight text-dark">Convert.ink</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="py-16 md:py-24">
+            <div class="container mx-auto px-4 md:px-6 max-w-4xl">
+                
+                <!-- Success Icon -->
+                <div class="text-center mb-8 scale-in" style="animation-delay: 0.1s;">
+                    <div class="w-24 h-24 bg-primary rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+                        <i data-lucide="check" class="w-12 h-12 text-white"></i>
+                    </div>
+                    <h1 class="text-4xl md:text-5xl font-extrabold text-dark mb-4">
+                        🎉 You're All Set!
+                    </h1>
+                    <p class="text-xl md:text-2xl text-gray-600 font-light">
+                        Welcome to the 5-Day HVAC Digital Marketing Roadmap
+                    </p>
+                </div>
+
+                <!-- What Happens Next Section -->
+                <div class="bg-white rounded-xl shadow-lg p-8 md:p-12 mb-8 fade-in" style="animation-delay: 0.3s;">
+                    <h2 class="text-2xl md:text-3xl font-bold text-dark mb-6 flex items-center gap-3">
+                        <i data-lucide="mail" class="text-primary w-8 h-8"></i>
+                        What Happens Next?
+                    </h2>
+                    
+                    <div class="space-y-6">
+                        <div class="flex gap-4 items-start">
+                            <div class="flex-shrink-0 w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center">
+                                <span class="text-primary font-bold">1</span>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg text-dark mb-1">Check Your Inbox</h3>
+                                <p class="text-gray-600">Day 1 of your course is on its way! It should arrive within the next few minutes.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4 items-start">
+                            <div class="flex-shrink-0 w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center">
+                                <span class="text-primary font-bold">2</span>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg text-dark mb-1">Check Your Spam Folder</h3>
+                                <p class="text-gray-600">If you don't see it in your inbox, check your spam/promotions folder and mark us as "Not Spam" to ensure you get all 5 days.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4 items-start">
+                            <div class="flex-shrink-0 w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center">
+                                <span class="text-primary font-bold">3</span>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg text-dark mb-1">One Lesson Per Day</h3>
+                                <p class="text-gray-600">You'll receive one actionable lesson each day for the next 5 days. Each takes about 5-10 minutes to read.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4 items-start">
+                            <div class="flex-shrink-0 w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center">
+                                <span class="text-primary font-bold">4</span>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg text-dark mb-1">Take Action</h3>
+                                <p class="text-gray-600">Don't just read—implement! Each lesson includes specific action steps you can take immediately.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course Overview -->
+                <div class="bg-primary rounded-xl shadow-lg p-8 md:p-12 mb-8 fade-in" style="animation-delay: 0.5s;">
+                    <h2 class="text-2xl md:text-3xl font-bold text-white mb-6">
+                        Your 5-Day Journey
+                    </h2>
+                    
+                    <div class="space-y-4">
+                        <div class="flex gap-3 items-start">
+                            <i data-lucide="check-circle" class="text-secondary w-6 h-6 flex-shrink-0 mt-1"></i>
+                            <p class="text-white"><strong>Day 1:</strong> Discover why expertise alone isn't enough anymore and what happens when facility managers Google your company name.</p>
+                        </div>
+                        <div class="flex gap-3 items-start">
+                            <i data-lucide="check-circle" class="text-secondary w-6 h-6 flex-shrink-0 mt-1"></i>
+                            <p class="text-white"><strong>Day 2:</strong> See the actual math behind what you're leaving on the table and why referrals create feast-or-famine cycles you can't control.</p>
+                        </div>
+                        <div class="flex gap-3 items-start">
+                            <i data-lucide="check-circle" class="text-secondary w-6 h-6 flex-shrink-0 mt-1"></i>
+                            <p class="text-white"><strong>Day 3:</strong> Learn exactly what facility managers do during the 70% of their buying decision that happens before they call you.</p>
+                        </div>
+                        <div class="flex gap-3 items-start">
+                            <i data-lucide="check-circle" class="text-secondary w-6 h-6 flex-shrink-0 mt-1"></i>
+                            <p class="text-white"><strong>Day 4:</strong> Understand how Educational Email Courses prove your expertise and make people want to hire you more.</p>
+                        </div>
+                        <div class="flex gap-3 items-start">
+                            <i data-lucide="check-circle" class="text-secondary w-6 h-6 flex-shrink-0 mt-1"></i>
+                            <p class="text-white"><strong>Day 5:</strong> Overcome the real obstacles (time, money, know-how) and discover why one additional project pays for a year of marketing.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- While You Wait Section -->
+                <div class="text-center fade-in" style="animation-delay: 0.7s;">
+                    <h2 class="text-2xl font-bold text-dark mb-4">While You Wait...</h2>
+                    <p class="text-gray-600 mb-6">Connect with us or explore more resources</p>
+                    
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <!-- Add your social media links or CTAs here -->
+                        <a href="https://www.linkedin.com/in/theandreoz" target="_blank" class="inline-flex items-center gap-2 bg-white hover:bg-gray-50 text-dark px-6 py-3 rounded-lg shadow-md transition-all font-semibold">
+                            <i data-lucide="linkedin" class="w-5 h-5"></i>
+                            Follow on LinkedIn
+                        </a>
+                        <a href="https://howtodigitalmarketing.substack.com/" target="_blank" class="inline-flex items-center gap-2 bg-white hover:bg-gray-50 text-dark px-6 py-3 rounded-lg shadow-md transition-all font-semibold">
+                            <i data-lucide="book-open" class="w-5 h-5"></i>
+                            Join our Substack
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Footer Note -->
+                <div class="text-center mt-12 text-sm text-gray-500 fade-in" style="animation-delay: 0.9s;">
+                    <p class="flex items-center justify-center gap-2 mb-2">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i>
+                        Your privacy is important to us. We'll never spam you or share your email.
+                    </p>
+                    <p>
+                        Questions? Email us at <a href="mailto:andre@convert.ink" class="text-primary hover:underline font-medium">andre@convert.ink</a>
+                    </p>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-primary text-white py-8">
+            <div class="container mx-auto px-4 md:px-6 text-center">
+                <div class="text-sm text-gray-300">
+                    <p class="mb-2">&copy; 2025 Convert.ink. All rights reserved.</p>
+                    <div class="flex justify-center gap-4">
+                        <a href="#" class="hover:text-white hover:underline transition-all">Privacy Policy</a>
+                        <span>|</span>
+                        <a href="#" class="hover:text-white hover:underline transition-all">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <!-- END VIRTUAL THANK YOU PAGE -->
+
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Sticky Navigation Logic
+        const navbar = document.getElementById('navbar');
+        const navLogoBox = document.getElementById('nav-logo-box');
+        const navCompany = document.getElementById('nav-company');
+        const navCta = document.getElementById('nav-cta');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                // Scrolled state
+                navbar.classList.remove('bg-transparent', 'text-white', 'py-4');
+                navbar.classList.add('bg-white', 'text-dark', 'shadow-md', 'py-2');
+                
+                navLogoBox.classList.remove('border-white');
+                navLogoBox.classList.add('border-primary', 'text-primary');
+                
+                navCompany.classList.add('text-dark');
+                
+                // Update CTA button for contrast
+                navCta.classList.remove('bg-white', 'text-primary');
+                navCta.classList.add('bg-primary', 'text-white');
+                
+                navCta.classList.remove('shadow-lg'); // optional tweak
+            } else {
+                // Top state
+                navbar.classList.add('bg-transparent', 'text-white', 'py-4');
+                navbar.classList.remove('bg-white', 'text-dark', 'shadow-md', 'py-2');
+                
+                navLogoBox.classList.add('border-white');
+                navLogoBox.classList.remove('border-primary', 'text-primary');
+                
+                navCompany.classList.remove('text-dark');
+                
+                // Update CTA button for contrast
+                navCta.classList.add('bg-white', 'text-primary');
+                navCta.classList.remove('bg-primary', 'text-white');
+
+                navCta.classList.add('shadow-lg');
+            }
+        });
+
+        // Smooth Scroll Helper
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                const offset = 80; // height of sticky nav roughly
+                const bodyRect = document.body.getBoundingClientRect().top;
+                const elementRect = element.getBoundingClientRect().top;
+                const elementPosition = elementRect - bodyRect;
+                const offsetPosition = elementPosition - offset;
+
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        // Reusable Form Submission Logic with Kit Integration
+        function handleFormSubmit(event, sectionId) {
+            event.preventDefault();
+            
+            const form = event.target;
+            const formData = new FormData(form);
+            const btn = form.querySelector('button[type="submit"]');
+            
+            // 1. Disable Button & Show Processing
+            btn.disabled = true;
+            btn.innerHTML = `<i data-lucide="loader-2" class="w-5 h-5 animate-spin mx-auto"></i>`;
+            lucide.createIcons();
+            
+            // 2. Submit to Kit
+            fetch(form.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'Accept': 'application/json',
+                },
+            })
+            .then(response => {
+                if (response.ok) {
+                    // 3. Switch "Pages"
+                    document.getElementById('landing-page').classList.add('hidden');
+                    
+                    const thankYouPage = document.getElementById('thank-you-page');
+                    thankYouPage.classList.remove('hidden');
+                    
+                    window.scrollTo(0, 0);
+                    lucide.createIcons();
+                    
+                    console.log(`Lead captured from ${sectionId} section`);
+                    form.reset();
+                } else {
+                    alert('Something went wrong. Please try again.');
+                    btn.disabled = false;
+                    btn.innerHTML = 'Send Me The Free Course';
+                    lucide.createIcons();
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Something went wrong. Please try again.');
+                btn.disabled = false;
+                btn.innerHTML = 'Send Me The Free Course';
+                lucide.createIcons();
+            });
+        }
+    </script>
+</body>
+</html>
